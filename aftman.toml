@@ -1,0 +1,7 @@
+[tools]
+rojo = "rojo-rbx/rojo@7.6.0"
+selene = "Kampfkarren/selene@0.29.0"
+stylua = "JohnnyMorganz/StyLua@0.20.0"
+rbxcloud = "Sleitnick/rbxcloud@0.14.0"
+wally = "upliftgames/wally@0.3.2"
+lune = "lune-org/lune@0.9.0"

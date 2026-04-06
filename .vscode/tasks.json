@@ -1,0 +1,79 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Serve",
+            "type": "shell",
+            "command": "rojo serve ./build/${input:placeName}.project.json",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+
+        // Required executables:
+        // https://github.com/lune-org/lune (0.9.0)
+        {
+            "label": "Build resources",
+            "type": "shell",
+            "command": "lune run lune/utils/buildFromDev ${input:placeName}",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+
+        // Required executables:
+        // https://github.com/rojo-rbx/rojo
+        // https://github.com/rojo-rbx/run-in-roblox
+        {
+            "label": "Run tests",
+            "type": "shell",
+            "command": "rojo build ./default.project.json -o tests.rbxl; run-in-roblox --place ./tests.rbxl --script ./test/run.lua",
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": false
+            }
+        },
+
+        // Required executables:
+        // https://github.com/UpliftGames/wally/
+        // https://github.com/JohnnyMorganz/wally-package-types
+        {
+            "label": "Install wally packages",
+            "type": "shell",
+            "command": "wally install; wally-package-types --sourcemap sourcemap.json Packages/",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+
+        {
+            "label": "Generate project files",
+            "type": "shell",
+            "command": "lune run lune/generate_project_files",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "placeName",
+            "type": "pickString",
+            "description": "Place name",
+            "options": [
+                "common",
+                "main"
+            ]
+        }
+    ]
+}

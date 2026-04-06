@@ -1,0 +1,20 @@
+name: deploy-dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy_dev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy
+        uses: ./.github/actions/deploy
+        with:
+          Stage: TEST
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}

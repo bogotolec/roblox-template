@@ -1,0 +1,49 @@
+name: deploy
+description: Build, publishes and restarts Roblox places
+
+inputs:
+  Stage:
+    required: true
+  GITHUB_TOKEN:
+    required: true
+  ROBLOX_API_KEY:
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+  - name: Checkout code
+    uses: actions/checkout@v4
+
+  - name: Install aftman
+    uses: ok-nick/setup-aftman@v0.4.2
+    with:
+        token: ${{ inputs.GITHUB_TOKEN }}
+
+  - name: Install wally packages
+    run: wally install
+    shell: bash
+
+  - name: Build and publish places
+    env: 
+      ROBLOX_API_KEY: ${{ inputs.ROBLOX_API_KEY }}
+      STAGE: ${{ inputs.Stage }}
+    run: |
+      experienceId=$(jq -r --arg stage "$STAGE" '.[$stage].experienceId' place-config.json)
+
+      jq -r --arg stage "$STAGE" '
+        .[$stage].placeIds
+        | to_entries[]
+        | "\(.key) \(.value)"
+      ' place-config.json | while read -r placeKey placeId; do
+
+        rojo build -o ${placeKey}.rbxl build/${placeKey}-release.project.json
+        rbxcloud experience publish -f ${placeKey}.rbxl -p ${placeId} -u "$experienceId" -t published -a ${ inputs.ROBLOX_API_KEY }
+
+      done
+    shell: bash
+
+  - name: Restart servers
+    run: rbxcloud universe restart -u ${{inputs.experience_id}} -a ${{ inputs.ROBLOX_API_KEY }}
+    shell: bash
+    

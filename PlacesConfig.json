@@ -1,0 +1,30 @@
+{
+  "projectName": "template",
+  "experiences": {
+    "DEV": {
+      "experienceId": 0,
+      "placeIds": {
+        "main": 0,
+        "common": 0
+      }
+    },
+    "TEST": {
+      "experienceId": 0,
+      "placeIds": {
+        "main": 0
+      }
+    },
+    "RC": {
+      "experienceId": 0,
+      "placeIds": {
+        "main": 0
+      }
+    },
+    "PROD": {
+      "experienceId": 0,
+      "placeIds": {
+        "main": 0
+      }
+    }
+  }
+}

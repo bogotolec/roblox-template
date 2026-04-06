@@ -1,0 +1,134 @@
+{
+  "name": "template-main",
+  "servePort": 34874,
+  "tree": {
+    "$className": "DataModel",
+    "HttpService": {
+      "$className": "HttpService",
+      "$properties": {
+        "HttpEnabled": true
+      }
+    },
+    "Lighting": {
+      "$path": "../resources/main/Lighting.rbxm"
+    },
+    "MaterialService": {
+      "$path": "../resources/main/MaterialService.rbxm"
+    },
+    "ReplicatedFirst": {
+      "$className": "ReplicatedFirst",
+      "common": {
+        "$path": "../src/common/ReplicatedFirst",
+        "Prefabs": {
+          "$path": "../resources/common/ReplicatedFirstPrefabs.rbxm"
+        }
+      },
+      "main": {
+        "$path": "../src/main/ReplicatedFirst",
+        "Prefabs": {
+          "$path": "../resources/main/ReplicatedFirstPrefabs.rbxm"
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "DevPackages": {
+        "$path": "../DevPackages"
+      },
+      "Packages": {
+        "$path": "../Packages"
+      },
+      "common": {
+        "$path": "../src/common/ReplicatedStorage",
+        "Prefabs": {
+          "$path": "../resources/common/ReplicatedStoragePrefabs.rbxm"
+        }
+      },
+      "main": {
+        "$path": "../src/main/ReplicatedStorage",
+        "Prefabs": {
+          "$path": "../resources/main/ReplicatedStoragePrefabs.rbxm"
+        }
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "PlacesConfig": {
+        "$path": "../PlacesConfig.json"
+      },
+      "ServerPackages": {
+        "$path": "../ServerPackages"
+      },
+      "common": {
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "../resources/common/ServerStoragePrefabs.rbxm"
+        }
+      },
+      "main": {
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "../resources/main/ServerStoragePrefabs.rbxm"
+        }
+      }
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "common": {
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "../resources/common/SoundServicePrefabs.rbxm"
+        }
+      },
+      "main": {
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "../resources/main/SoundServicePrefabs.rbxm"
+        }
+      }
+    },
+    "StarterGui": {
+      "$path": "../resources/main/StarterGui.rbxm"
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterCharacterScripts": {
+        "$className": "StarterPlayerScripts",
+        "common": {
+          "$path": "../src/common/StarterPlayerScripts"
+        },
+        "main": {
+          "$path": "../src/main/StarterPlayerScripts"
+        }
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "common": {
+          "$path": "../src/common/StarterPlayerScripts"
+        },
+        "main": {
+          "$path": "../src/main/StarterPlayerScripts"
+        }
+      }
+    },
+    "Teams": {
+      "$path": "../resources/main/Teams.rbxm"
+    },
+    "TextChatService": {
+      "$className": "TextChatService",
+      "$properties": {
+        "ChatVersion": "TextChatService"
+      }
+    },
+    "VoiceChatService": {
+      "$className": "VoiceChatService",
+      "$properties": {
+        "EnableDefaultVoice": true,
+        "UseAudioApi": "Enabled"
+      }
+    },
+    "Workspace": {
+      "$path": "../resources/main/Workspace.rbxm"
+    }
+  }
+}

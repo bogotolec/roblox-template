@@ -1,0 +1,95 @@
+{
+  "name": "template",
+  "servePort": 34874,
+  "tree": {
+    "$className": "DataModel",
+    "HttpService": {
+      "$className": "HttpService",
+      "$properties": {
+        "HttpEnabled": true
+      }
+    },
+    "ReplicatedFirst": {
+      "$className": "ReplicatedFirst",
+      "common": {
+        "$path": "src/common/ReplicatedFirst"
+      },
+      "main": {
+        "$path": "src/main/ReplicatedFirst"
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "DevPackages": {
+        "$path": "DevPackages"
+      },
+      "Packages": {
+        "$path": "Packages"
+      },
+      "common": {
+        "$path": "src/common/ReplicatedStorage"
+      },
+      "main": {
+        "$path": "src/main/ReplicatedStorage"
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "PlacesConfig": {
+        "$path": "PlacesConfig.json"
+      },
+      "ServerPackages": {
+        "$path": "ServerPackages"
+      },
+      "common": {
+        "$className": "Folder"
+      },
+      "main": {
+        "$className": "Folder"
+      }
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "common": {
+        "$className": "Folder"
+      },
+      "main": {
+        "$className": "Folder"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterCharacterScripts": {
+        "$className": "StarterPlayerScripts",
+        "common": {
+          "$path": "src/common/StarterPlayerScripts"
+        },
+        "main": {
+          "$path": "src/main/StarterPlayerScripts"
+        }
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "common": {
+          "$path": "src/common/StarterPlayerScripts"
+        },
+        "main": {
+          "$path": "src/main/StarterPlayerScripts"
+        }
+      }
+    },
+    "TextChatService": {
+      "$className": "TextChatService",
+      "$properties": {
+        "ChatVersion": "TextChatService"
+      }
+    },
+    "VoiceChatService": {
+      "$className": "VoiceChatService",
+      "$properties": {
+        "EnableDefaultVoice": true,
+        "UseAudioApi": "Enabled"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "[lua]": {
+    "editor.defaultFormatter": "JohnnyMorganz.stylua",
+    "editor.formatOnSave": true
+  },
+  "[luau]": {
+    "editor.defaultFormatter": "JohnnyMorganz.stylua",
+    "editor.formatOnSave": true
+  },
+  "stylua.targetReleaseVersion": "latest",
+  "luau-lsp.ignoreGlobs": [
+    "Packages/**",
+    "DevPackages/**",
+    "ServerPackages/**",
+    "lune/**"
+  ]
+}

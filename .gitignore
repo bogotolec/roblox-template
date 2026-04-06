@@ -1,0 +1,16 @@
+# Project place file
+/*.rbxl
+/*.rbxlx
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+# sourcemap
+/sourcemap.json
+
+# Wally
+/wally.lock
+/Packages/*
+/DevPackages/*
+/ServerPackages/*
