@@ -1,5 +1,5 @@
 {
-  "globIgnorePath": [
+  "globIgnorePaths": [
     "**.spec.lua",
     "**.spec.luau",
     "**.story.lua",

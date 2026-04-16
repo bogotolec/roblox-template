@@ -73,11 +73,13 @@ local function generateServiceTable(
 	}
 
 	if place then
-		result["common"] = generateBranchPrefabsTable(pathPrefix, service, "common", addCode, addPrefabs)
+		result["common"] =
+			generateBranchPrefabsTable(pathPrefix, service, "common", addCode, addPrefabs)
 		result[place] = generateBranchPrefabsTable(pathPrefix, service, place, addCode, addPrefabs)
 	else
 		for place, _ in pairs(Config.experiences.DEV.placeIds) do
-			result[place] = generateBranchPrefabsTable(pathPrefix, service, place, addCode, addPrefabs)
+			result[place] =
+				generateBranchPrefabsTable(pathPrefix, service, place, addCode, addPrefabs)
 		end
 	end
 
@@ -102,14 +104,38 @@ local function generateProjectTable(isRelease: boolean, place: string?)
 		servePort = getServePort(),
 		tree = {
 			["$className"] = "DataModel",
-			ReplicatedStorage = generateServiceTable(pathPrefix, "ReplicatedStorage", place, true, true),
-			ReplicatedFirst = generateServiceTable(pathPrefix, "ReplicatedFirst", place, true, true),
+			ReplicatedStorage = generateServiceTable(
+				pathPrefix,
+				"ReplicatedStorage",
+				place,
+				true,
+				true
+			),
+			ReplicatedFirst = generateServiceTable(
+				pathPrefix,
+				"ReplicatedFirst",
+				place,
+				true,
+				true
+			),
 			ServerStorage = generateServiceTable(pathPrefix, "ServerStorage", place, false, true),
 			SoundService = generateServiceTable(pathPrefix, "SoundService", place, false, true),
 			StarterPlayer = {
 				["$className"] = "StarterPlayer",
-				StarterPlayerScripts = generateServiceTable(pathPrefix, "StarterPlayerScripts", place, true, false),
-				StarterCharacterScripts = generateServiceTable(pathPrefix, "StarterPlayerScripts", place, true, false),
+				StarterPlayerScripts = generateServiceTable(
+					pathPrefix,
+					"StarterPlayerScripts",
+					place,
+					true,
+					false
+				),
+				StarterCharacterScripts = generateServiceTable(
+					pathPrefix,
+					"StarterPlayerScripts",
+					place,
+					true,
+					false
+				),
 				-- if needed, you can add custom properties here
 				-- ["$properties"] = {
 				-- 	["CharacterWalkSpeed"] = 16,
@@ -130,14 +156,15 @@ local function generateProjectTable(isRelease: boolean, place: string?)
 		result.tree["Workspace"] = { ["$path"] = `{pathPrefix}resources/{place}/Workspace.rbxm` }
 		result.tree["Lighting"] = { ["$path"] = `{pathPrefix}resources/{place}/Lighting.rbxm` }
 		result.tree["StarterGui"] = { ["$path"] = `{pathPrefix}resources/{place}/StarterGui.rbxm` }
-		result.tree["MaterialService"] = { ["$path"] = `{pathPrefix}resources/{place}/MaterialService.rbxm` }
+		result.tree["MaterialService"] =
+			{ ["$path"] = `{pathPrefix}resources/{place}/MaterialService.rbxm` }
 		result.tree["Teams"] = { ["$path"] = `{pathPrefix}resources/{place}/Teams.rbxm` }
 
 		-- if needed, add Players here
 	end
 
 	if isRelease then
-		result["globIgnorePath"] = {
+		result["globIgnorePaths"] = {
 			"**.spec.lua",
 			"**.spec.luau",
 			"**.story.lua",
@@ -176,7 +203,10 @@ end
 
 local function generateProjectFiles()
 	for place, _ in pairs(Config.experiences.TEST.placeIds) do
-		fs.writeFile(`build/{place}.project.json`, serde.encode("json", generateProjectTable(false, place), true))
+		fs.writeFile(
+			`build/{place}.project.json`,
+			serde.encode("json", generateProjectTable(false, place), true)
+		)
 		fs.writeFile(
 			`build/{place}-release.project.json`,
 			serde.encode("json", generateProjectTable(true, place), true)

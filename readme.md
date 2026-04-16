@@ -74,7 +74,7 @@ To updated this prefabs in your project, press `ctrl`+`shift`+`b` in vscode and 
 * `ROBLOX_API_KEY`: should have `universe-places:write` (for saving place)
 and `universe:write` (for restarting servers) scopes in TEST, RC and PROD experiences.
 * `ROBLOX_TEST_API_KEY`: should have `universe-places:write` (for saving place) and
-`universe.place.luau-execution-session:write` (for running tests) scopes in specified test 
+`luau-execution-session:write` (for running tests) scopes in specified test 
 place. It can be any place, even a single one for several projects or some place in DEV/TEST.
 
 Api keys can be created at https://create.roblox.com/dashboard/credentials.
@@ -83,12 +83,20 @@ Api keys can be created at https://create.roblox.com/dashboard/credentials.
 > Do not show api keys to anyone and do not save them elsewhere.
 > If you need to change them later, you can re-generate and update them.
 
+## Create main branch
+
+Just simply create a **main** branch based on **dev** and push to github.
+
+*Initially, you will see that all the actions are running automatically and fail.*
+*Ignore that now, everything will be ok after you finish setup.*
+
 ## Change places and experiences ids
 
 For comfortability, write out ids of all the places and experiences. Change ids/names in following places:
 
 * `PlacesConfig.json`
 * `.vscode/tasks.json` (place names in inputs)
+* If you plan to use testing, fill ids in `.github/workflows/ci.yaml`. If not, remove this job.
 
 ## Setup wally.toml
 

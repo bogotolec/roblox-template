@@ -12,10 +12,16 @@
     "ReplicatedFirst": {
       "$className": "ReplicatedFirst",
       "common": {
-        "$path": "src/common/ReplicatedFirst"
+        "$path": "src/common/ReplicatedFirst",
+        "Prefabs": {
+          "$path": "resources/common/ReplicatedFirstPrefabs.rbxm"
+        }
       },
       "main": {
-        "$path": "src/main/ReplicatedFirst"
+        "$path": "src/main/ReplicatedFirst",
+        "Prefabs": {
+          "$path": "resources/main/ReplicatedFirstPrefabs.rbxm"
+        }
       }
     },
     "ReplicatedStorage": {
@@ -27,10 +33,16 @@
         "$path": "Packages"
       },
       "common": {
-        "$path": "src/common/ReplicatedStorage"
+        "$path": "src/common/ReplicatedStorage",
+        "Prefabs": {
+          "$path": "resources/common/ReplicatedStoragePrefabs.rbxm"
+        }
       },
       "main": {
-        "$path": "src/main/ReplicatedStorage"
+        "$path": "src/main/ReplicatedStorage",
+        "Prefabs": {
+          "$path": "resources/main/ReplicatedStoragePrefabs.rbxm"
+        }
       }
     },
     "ServerStorage": {
@@ -42,19 +54,31 @@
         "$path": "ServerPackages"
       },
       "common": {
-        "$className": "Folder"
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "resources/common/ServerStoragePrefabs.rbxm"
+        }
       },
       "main": {
-        "$className": "Folder"
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "resources/main/ServerStoragePrefabs.rbxm"
+        }
       }
     },
     "SoundService": {
       "$className": "SoundService",
       "common": {
-        "$className": "Folder"
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "resources/common/SoundServicePrefabs.rbxm"
+        }
       },
       "main": {
-        "$className": "Folder"
+        "$className": "Folder",
+        "Prefabs": {
+          "$path": "resources/main/SoundServicePrefabs.rbxm"
+        }
       }
     },
     "StarterPlayer": {
