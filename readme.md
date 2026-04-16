@@ -87,6 +87,9 @@ Api keys can be created at https://create.roblox.com/dashboard/credentials.
 
 Just simply create a **main** branch based on **dev** and push to github.
 
+*Initially, you will see that all the actions are running automatically and fail.*
+*Ignore that now, everything will be ok after you finish setup.*
+
 ## Change places and experiences ids
 
 For comfortability, write out ids of all the places and experiences. Change ids/names in following places:
