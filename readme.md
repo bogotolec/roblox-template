@@ -83,6 +83,10 @@ Api keys can be created at https://create.roblox.com/dashboard/credentials.
 > Do not show api keys to anyone and do not save them elsewhere.
 > If you need to change them later, you can re-generate and update them.
 
+## Create main branch
+
+Just simply create a **main** branch based on **dev** and push to github.
+
 ## Change places and experiences ids
 
 For comfortability, write out ids of all the places and experiences. Change ids/names in following places:
