@@ -33,21 +33,27 @@ runs:
       ROBLOX_API_KEY: ${{ inputs.ROBLOX_API_KEY }}
       STAGE: ${{ inputs.Stage }}
     run: |
-      experienceId=$(jq -r --arg stage "$STAGE" '.[$stage].experienceId' place-config.json)
+      experienceId=$(jq -r --arg stage "$STAGE" '.experiences.[$stage].experienceId' PlacesConfig.json)
 
       jq -r --arg stage "$STAGE" '
-        .[$stage].placeIds
+        .experiences.[$stage].placeIds
         | to_entries[]
         | "\(.key) \(.value)"
-      ' place-config.json | while read -r placeKey placeId; do
+      ' PlacesConfig.json | while read -r placeKey placeId; do
 
         rojo build -o ${placeKey}.rbxl build/${placeKey}-release.project.json
-        rbxcloud experience publish -f ${placeKey}.rbxl -p ${placeId} -u "$experienceId" -t published -a ${ inputs.ROBLOX_API_KEY }
+        rbxcloud experience publish -f ${placeKey}.rbxl -p ${placeId} -u "$experienceId" -t published -a ${ROBLOX_API_KEY}
 
       done
     shell: bash
 
   - name: Restart servers
-    run: rbxcloud universe restart -u ${{inputs.experience_id}} -a ${{ inputs.ROBLOX_API_KEY }}
+    env:
+      ROBLOX_API_KEY: ${{ inputs.ROBLOX_API_KEY }}
+      STAGE: ${{ inputs.Stage }}
+    run: 
+      experienceId=$(jq -r --arg stage "$STAGE" '.experiences.[$stage].experienceId' PlacesConfig.json)
+
+      rbxcloud universe restart -u "$experienceId" -a ${ROBLOX_API_KEY}
     shell: bash
     
