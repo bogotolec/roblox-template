@@ -56,8 +56,14 @@ function module.downloadResources(placeId: number, placeName: string, path: stri
 	else
 		fs.writeFile(`{path}/{placeName}/Workspace.rbxm`, roblox.serializeModel({ game.Workspace }))
 		fs.writeFile(`{path}/{placeName}/Lighting.rbxm`, roblox.serializeModel({ game.Lighting }))
-		fs.writeFile(`{path}/{placeName}/MaterialService.rbxm`, roblox.serializeModel({ game.MaterialService }))
-		fs.writeFile(`{path}/{placeName}/StarterGui.rbxm`, roblox.serializeModel({ game.StarterGui }))
+		fs.writeFile(
+			`{path}/{placeName}/MaterialService.rbxm`,
+			roblox.serializeModel({ game.MaterialService })
+		)
+		fs.writeFile(
+			`{path}/{placeName}/StarterGui.rbxm`,
+			roblox.serializeModel({ game.StarterGui })
+		)
 		fs.writeFile(`{path}/{placeName}/Teams.rbxm`, roblox.serializeModel({ game.Teams }))
 
 		savePrefabs(game, "ReplicatedStorage", placeName, path)
@@ -70,7 +76,10 @@ function module.downloadResources(placeId: number, placeName: string, path: stri
 		d.Parent = soundsFolder
 	end
 
-	fs.writeFile(`{path}/{placeName}/SoundService.rbxm`, roblox.serializeModel({ soundsFolder }))
+	fs.writeFile(
+		`{path}/{placeName}/SoundServicePrefabs.rbxm`,
+		roblox.serializeModel({ soundsFolder })
+	)
 end
 
 function module.createBuild(projectName: string, placeName: string)
