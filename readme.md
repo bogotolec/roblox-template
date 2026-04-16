@@ -96,6 +96,7 @@ For comfortability, write out ids of all the places and experiences. Change ids/
 
 * `PlacesConfig.json`
 * `.vscode/tasks.json` (place names in inputs)
+* If you plan to use testing, fill ids in `.github/workflows/ci.yaml`. If not, remove this job.
 
 ## Setup wally.toml
 
