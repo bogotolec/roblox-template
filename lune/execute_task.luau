@@ -25,7 +25,10 @@ local task = require("@lune/task")
 
 local ROBLOX_API_KEY = assert(process.env.ROBLOX_API_KEY, "Missing ENV variable: ROBLOX_API_KEY")
 
-assert(#process.args == 2, "Usage: lune run publish_plugin.luau PLACE_FILE CLOUD_TASK_FILE UNIVERSE_ID PLACE_ID")
+assert(
+	#process.args == 4,
+	"Usage: lune run publish_plugin.luau PLACE_FILE CLOUD_TASK_FILE UNIVERSE_ID PLACE_ID"
+)
 local PLACE_FILE = process.args[1]
 local CLOUD_TASK_FILE = process.args[2]
 local UNIVERSE_ID = process.args[3]
@@ -65,11 +68,18 @@ local function uploadPlaceFile(universeId: number, placeId: number, placeFile: s
 		print("Place file upload succeeded", response.body)
 		return serde.decode("json", response.body)["versionNumber"]
 	else
-		error(`uploadPlaceFile failed: {response.statusCode} - {response.statusMessage}: {response.body}`)
+		error(
+			`uploadPlaceFile failed: {response.statusCode} - {response.statusMessage}: {response.body}`
+		)
 	end
 end
 
-local function createTask(universeId: number, placeId: number, placeVersion: number, scriptContents: string): LuauTask
+local function createTask(
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	scriptContents: string
+): LuauTask
 	local response = net.request({
 		method = "POST",
 		url = `https://apis.roblox.com/cloud/v2/universes/{universeId}/places/{placeId}/versions/{placeVersion}/luau-execution-session-tasks`,
@@ -128,10 +138,18 @@ local function getTaskLogs(taskPath: string)
 		error(`Get task logs failed: {response.body}`)
 	end
 
-	return table.concat(serde.decode("json", response.body).luauExecutionSessionTaskLogs[1].messages, "\n")
+	return table.concat(
+		serde.decode("json", response.body).luauExecutionSessionTaskLogs[1].messages,
+		"\n"
+	)
 end
 
-local function runLuauTask(universeId: number, placeId: number, placeVersion: number, scriptContents: string)
+local function runLuauTask(
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	scriptContents: string
+)
 	print("Executing Luau task...")
 
 	local cloudTask = createTask(universeId, placeId, placeVersion, scriptContents)
