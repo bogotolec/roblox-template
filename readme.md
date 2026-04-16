@@ -74,7 +74,7 @@ To updated this prefabs in your project, press `ctrl`+`shift`+`b` in vscode and 
 * `ROBLOX_API_KEY`: should have `universe-places:write` (for saving place)
 and `universe:write` (for restarting servers) scopes in TEST, RC and PROD experiences.
 * `ROBLOX_TEST_API_KEY`: should have `universe-places:write` (for saving place) and
-`universe.place.luau-execution-session:write` (for running tests) scopes in specified test 
+`luau-execution-session:write` (for running tests) scopes in specified test 
 place. It can be any place, even a single one for several projects or some place in DEV/TEST.
 
 Api keys can be created at https://create.roblox.com/dashboard/credentials.
