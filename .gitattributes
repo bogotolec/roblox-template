@@ -1,3 +1,4 @@
 # Declare files that will always have LF line endings on checkout.
 # This is required for correct work of Roblox localization tables.
 *.csv text eol=lf
+*.json text eol=lf
