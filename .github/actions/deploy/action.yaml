@@ -24,6 +24,10 @@ runs:
     run: wally install
     shell: bash
 
+  - name: Create missing package folders
+    run: mkdir -p Packages DevPackages ServerPackages 
+    shell: bash
+
   - name: Build and publish places
     env: 
       ROBLOX_API_KEY: ${{ inputs.ROBLOX_API_KEY }}
