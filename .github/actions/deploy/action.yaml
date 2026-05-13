@@ -42,7 +42,7 @@ runs:
       ' PlacesConfig.json | while read -r placeKey placeId; do
 
         rojo build -o ${placeKey}.rbxl build/${placeKey}-release.project.json
-        rbxcloud experience publish -f ${placeKey}.rbxl -p ${placeId} -u "$experienceId" -t published -a ${ROBLOX_API_KEY}
+        rbxcloud experience publish -f ${placeKey}.rbxl -i ${placeId} -u "$experienceId" -t published -a ${ROBLOX_API_KEY}
 
       done
     shell: bash

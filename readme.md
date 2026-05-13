@@ -124,9 +124,9 @@ will generate `resources/` folder and fill it with `.rbxm` files downloaded from
 *For some tools old version are provided. If you want to use new versions, you have*
 *to change them in configs.*
 
-* [Rojo v7.6.0](https://github.com/rojo-rbx/rojo/releases/tag/v7.6.0) 
-* [Selene v0.29.0](https://github.com/Kampfkarren/selene/releases/tag/0.29.0) + [Vscode extension](https://marketplace.visualstudio.com/items?itemName=Kampfkarren.selene-vscode)
-* [Stylua v0.20.0](https://github.com/JohnnyMorganz/StyLua/releases/tag/v0.20.0) + [Vscode extension](https://marketplace.visualstudio.com/items?itemName=JohnnyMorganz.stylua) *Yes, this is outdated like 2+ years, bun nothing functionally changed since then.*
+* [Rojo v7.6.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.6.1) 
+* [Selene v0.30.1](https://github.com/Kampfkarren/selene/releases/tag/0.30.1) + [Vscode extension](https://marketplace.visualstudio.com/items?itemName=Kampfkarren.selene-vscode)
+* [Stylua v2.4.1](https://github.com/JohnnyMorganz/StyLua/releases/tag/v2.4.1) + [Vscode extension](https://marketplace.visualstudio.com/items?itemName=JohnnyMorganz.stylua)
 * [Lune v0.9.0](https://github.com/lune-org/lune/releases/tag/v0.9.0)
 
 ## Required if you want to use all the features of this template
