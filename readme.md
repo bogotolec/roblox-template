@@ -144,3 +144,12 @@ will generate `resources/` folder and fill it with `.rbxm` files downloaded from
 * [RainbowCSV](https://marketplace.visualstudio.com/items?itemName=mechatroner.rainbow-csv)
 * [UI-labs](https://ui-labs.luau.page/)
 
+# How to run tests
+
+Tests can be ran with [run-in-roblox](https://github.com/rojo-rbx/run-in-roblox/releases/tag/v0.3.0)
+using VSCode task. To setup VSCode, you need:
+
+1. Open shortcuts window in VSCode (Ctrl+Shift+P, type "Preferences: Open Keyboard Shortcuts")
+2. Find "Task: Run Test Tasks"
+3. Set up preferred shortcut (I use Ctrl+Shift+T, like **T**esting, as Ctrl+Shift+B is **B**uild)
+4. In project, press your shortcut and select "Run tests"
