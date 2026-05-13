@@ -11,8 +11,8 @@ runs:
   - name: Checkout Code
     uses: actions/checkout@v4
   
-  - name: Install aftman
-    uses: ok-nick/setup-aftman@v0.4.2
+  - name: Install rokit
+    uses: CompeyDev/setup-rokit@v0.1.2
     with:
         token: ${{ inputs.GITHUB_TOKEN }}
 
