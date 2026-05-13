@@ -131,7 +131,7 @@ local function generateProjectTable(isRelease: boolean, place: string?)
 				),
 				StarterCharacterScripts = generateServiceTable(
 					pathPrefix,
-					"StarterPlayerScripts",
+					"StarterCharacterScripts",
 					place,
 					true,
 					false
