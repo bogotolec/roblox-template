@@ -118,6 +118,13 @@ local function generateProjectTable(isRelease: boolean, place: string?)
 				true,
 				true
 			),
+			ServerScriptService = generateServiceTable(
+				pathPrefix,
+				"ServerScriptService",
+				place,
+				true,
+				false
+			),
 			ServerStorage = generateServiceTable(pathPrefix, "ServerStorage", place, false, true),
 			SoundService = generateServiceTable(pathPrefix, "SoundService", place, false, true),
 			StarterPlayer = {
@@ -131,7 +138,7 @@ local function generateProjectTable(isRelease: boolean, place: string?)
 				),
 				StarterCharacterScripts = generateServiceTable(
 					pathPrefix,
-					"StarterPlayerScripts",
+					"StarterCharacterScripts",
 					place,
 					true,
 					false

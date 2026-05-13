@@ -7,7 +7,7 @@
     "editor.defaultFormatter": "JohnnyMorganz.stylua",
     "editor.formatOnSave": true
   },
-  "stylua.targetReleaseVersion": "latest",
+  "stylua.targetReleaseVersion": "v2.4.1",
   "luau-lsp.ignoreGlobs": [
     "Packages/**",
     "DevPackages/**",
