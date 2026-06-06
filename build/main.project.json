@@ -51,6 +51,15 @@
         }
       }
     },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "common": {
+        "$path": "../src/common/ServerScriptService"
+      },
+      "main": {
+        "$path": "../src/main/ServerScriptService"
+      }
+    },
     "ServerStorage": {
       "$className": "ServerStorage",
       "PlacesConfig": {
@@ -93,12 +102,12 @@
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterCharacterScripts": {
-        "$className": "StarterPlayerScripts",
+        "$className": "StarterCharacterScripts",
         "common": {
-          "$path": "../src/common/StarterPlayerScripts"
+          "$path": "../src/common/StarterCharacterScripts"
         },
         "main": {
-          "$path": "../src/main/StarterPlayerScripts"
+          "$path": "../src/main/StarterCharacterScripts"
         }
       },
       "StarterPlayerScripts": {

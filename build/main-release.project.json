@@ -3,7 +3,9 @@
     "**.spec.lua",
     "**.spec.luau",
     "**.story.lua",
-    "**.story.luau"
+    "**.story.luau",
+    "**.storybook.lua",
+    "**.storybook.luau"
   ],
   "name": "template-main",
   "servePort": 34874,
@@ -54,6 +56,15 @@
         }
       }
     },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "common": {
+        "$path": "../src/common/ServerScriptService"
+      },
+      "main": {
+        "$path": "../src/main/ServerScriptService"
+      }
+    },
     "ServerStorage": {
       "$className": "ServerStorage",
       "PlacesConfig": {
@@ -96,12 +107,12 @@
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterCharacterScripts": {
-        "$className": "StarterPlayerScripts",
+        "$className": "StarterCharacterScripts",
         "common": {
-          "$path": "../src/common/StarterPlayerScripts"
+          "$path": "../src/common/StarterCharacterScripts"
         },
         "main": {
-          "$path": "../src/main/StarterPlayerScripts"
+          "$path": "../src/main/StarterCharacterScripts"
         }
       },
       "StarterPlayerScripts": {

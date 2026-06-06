@@ -176,6 +176,8 @@ local function generateProjectTable(isRelease: boolean, place: string?)
 			"**.spec.luau",
 			"**.story.lua",
 			"**.story.luau",
+			"**.storybook.lua",
+			"**.storybook.luau",
 		}
 	else
 		result.tree.ReplicatedStorage["DevPackages"] = {
