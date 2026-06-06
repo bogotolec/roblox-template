@@ -76,6 +76,8 @@ and `universe:write` (for restarting servers) scopes in TEST, RC and PROD experi
 * `ROBLOX_TEST_API_KEY`: should have `universe-places:write` (for saving place) and
 `luau-execution-session:write` (for running tests) scopes in specified test 
 place. It can be any place, even a single one for several projects or some place in DEV/TEST.
+This place will be used to publish and run tests of your code, so it will always override, do
+not use any of asset or playable places.
 
 Api keys can be created at https://create.roblox.com/dashboard/credentials.
 
@@ -95,8 +97,11 @@ Just simply create a **main** branch based on **dev** and push to github.
 For comfortability, write out ids of all the places and experiences. Change ids/names in following places:
 
 * `PlacesConfig.json`
-* `.vscode/tasks.json` (place names in inputs)
+* `.vscode/tasks.json` (place names in options of inputs, at the bottom of the file)
 * If you plan to use testing, fill ids in `.github/workflows/ci.yaml`. If not, remove this job.
+
+Note that `common` place is unique: it must present in the dev branch. Assets from `common` will
+be accessible in any other place.
 
 ## Setup wally.toml
 

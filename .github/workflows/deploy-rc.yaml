@@ -16,5 +16,6 @@ jobs:
         uses: ./.github/actions/deploy
         with:
           Stage: RC
+          DarkluaConfig: .darklua-prod.json
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
