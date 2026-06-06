@@ -1,0 +1,20 @@
+{
+  "process": [
+    "compute_expression",
+    "convert_square_root_call",
+    "remove_types",
+    {
+      rule: "remove_comments",
+      except: ["^--!"]
+    },
+    "remove_function_call_parens",
+    "remove_spaces",
+    "remove_nil_declaration",
+    "remove_unused_variable",
+    "remove_unused_if_branch",
+    "remove_unused_while",
+    "remove_empty_do",
+    "filter_after_early_return",
+    "rename_variables"
+  ]
+}

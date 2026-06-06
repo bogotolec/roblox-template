@@ -4,6 +4,8 @@ description: Build, publishes and restarts Roblox places
 inputs:
   Stage:
     required: true
+  DarkluaConfig:
+    required: true
   GITHUB_TOKEN:
     required: true
   ROBLOX_API_KEY:
@@ -26,6 +28,16 @@ runs:
 
   - name: Create missing package folders
     run: mkdir -p Packages DevPackages ServerPackages 
+    shell: bash
+
+  - name: Apply Darklua rules
+    env:
+      DARKLUA_CONFIG: ${{ inputs.DarkluaConfig }}
+    run: |
+      darklua process --config ${DARKLUA_CONFIG} src src
+      darklua process --config ${DARKLUA_CONFIG} test test
+      darklua process --config ${DARKLUA_CONFIG} Packages Packages
+      darklua process --config ${DARKLUA_CONFIG} ServerPackages ServerPackages
     shell: bash
 
   - name: Build and publish places
